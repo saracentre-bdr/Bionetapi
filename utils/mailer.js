@@ -5,15 +5,15 @@ const nodemailer = require("nodemailer");
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: "rajeevtruba@gmail.com",       // ✅ your Gmail
-    pass: "jsplbisunpura",          // ✅ use App Password if 2FA enabled
+    user: "",       // ✅ your Gmail
+    pass: "",          // ✅ use App Password if 2FA enabled
   },
 });
 
 // Function to send email
 const sendEmail = async (to, subject, text) => {
   await transporter.sendMail({
-    from: "rajeevtruba@gmail.com",
+    from: "",
     to,
     subject,
     text,
