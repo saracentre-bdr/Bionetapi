@@ -14,7 +14,7 @@ const {
 // ✅ Insert Observation (single image)
 router.post("/insertObservation", upload.single("picture"), insertObservation);
 router.get("/", getObservations);          
-router.get("/getObservationsByMobile", getObservationsByMobile); 
+router.post("/getObservationsByMobile", getObservationsByMobile); 
 //router.put("/updateObservation", updateObservation); 
 router.put("/updateObservation", upload.single("picture"), updateObservation);
 router.delete("/deleteObservation", deleteObservation);
