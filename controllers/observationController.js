@@ -1,31 +1,33 @@
 const Observation = require("../models/Observation");
-// // 🟢 Insert Observation
-// exports.insertObservation = async (req, res) => {
-//   try {
-//     const observation = new Observation(req.body);
-//     await observation.save();
-//     res.json({ success: true, message: "Observation added", observation });
-//   } catch (err) {
-//     console.error("Insert error:", err);
-//     res.status(500).json({ success: false, error: err.message });
-//   }
-// };
 
-// 🟢 Insert Observation with Image
 exports.insertObservation = async (req, res) => {
   try {
-    const image = req.file ? req.file.path : ""; // single image path
+    console.log("👉 BODY:", req.body);
+    console.log("👉 FILE:", req.file);
+
+    const imagePath = req.file ? req.file.path : "";
+
     const observation = new Observation({
       ...req.body,
-      picture: image
+      picture: imagePath,
     });
-    await observation.save();
-    res.json({ success: true, message: "Observation added", observation });
+
+    const saved = await observation.save();
+
+    console.log("✅ SAVED:", saved);
+
+    res.json({
+      success: true,
+      message: "Observation added",
+      observation: saved,
+    });
   } catch (err) {
-    console.error("Insert error:", err);
+    console.error("❌ Insert error:", err);
     res.status(500).json({ success: false, error: err.message });
   }
 };
+
+// (Other handlers can stay as you already have)
 
 // 🔹 Update Observation with Image
 exports.updateObservation = async (req, res) => {

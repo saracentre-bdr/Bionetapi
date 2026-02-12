@@ -12,10 +12,10 @@ const observationSchema = new mongoose.Schema({
   local_name: String,
   endemic: String,
   description: String,
-  latitude: String,
-  longitude: String,
+  latitude: Number,
+  longitude: Number,
   address: String,
-  picture: String, // Array of image URLs or file paths
+  picture: String,
   created_date: { type: Date, default: Date.now },
   notes: String,
   visibility: { type: String, default: "Visible" },
@@ -24,8 +24,7 @@ const observationSchema = new mongoose.Schema({
   uploaded_by: String,
   uploaded_mobile: String,
   wrong_data_status: { type: String, default: "Pending" },
-  verification_status: { type: String, default: "Pending" }
+  verification_status: { type: String, default: "Pending" },
 });
 
-// ✅ Correct export for CommonJS
 module.exports = mongoose.model("Observation", observationSchema);
